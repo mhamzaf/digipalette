@@ -1,0 +1,799 @@
+{
+  "info": {
+    "name": "Innovara Backend API",
+    "description": "Complete API collection for Innovara Agency Backend",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@innovara.com\",\n  \"password\": \"securepassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/register",
+              "host": ["{{BASE_URL}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@innovara.com\",\n  \"password\": \"securepassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/login",
+              "host": ["{{BASE_URL}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/auth/profile",
+              "host": ["{{BASE_URL}}"],
+              "path": ["auth", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{REFRESH_TOKEN}}\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/refresh-token",
+              "host": ["{{BASE_URL}}"],
+              "path": ["auth", "refresh-token"]
+            }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"securepassword123\",\n  \"newPassword\": \"newpassword123\",\n  \"confirmPassword\": \"newpassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/change-password",
+              "host": ["{{BASE_URL}}"],
+              "path": ["auth", "change-password"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{REFRESH_TOKEN}}\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/logout",
+              "host": ["{{BASE_URL}}"],
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "item": [
+        {
+          "name": "Get All Services",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/services",
+              "host": ["{{BASE_URL}}"],
+              "path": ["services"]
+            }
+          }
+        },
+        {
+          "name": "Get Service by Slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/services/web-development",
+              "host": ["{{BASE_URL}}"],
+              "path": ["services", "web-development"]
+            }
+          }
+        },
+        {
+          "name": "Create Service",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Web Development\",\n  \"slug\": \"web-development\",\n  \"description\": \"Full-stack web development services using modern technologies\",\n  \"shortDescription\": \"Professional web development\",\n  \"icon\": \"Code\",\n  \"features\": [\n    {\n      \"title\": \"Responsive Design\",\n      \"description\": \"Mobile-first, responsive websites\"\n    },\n    {\n      \"title\": \"SEO Optimized\",\n      \"description\": \"Built with SEO best practices\"\n    }\n  ],\n  \"pricing\": {\n    \"startingPrice\": 5000\n  },\n  \"timeframe\": {\n    \"duration\": 4,\n    \"unit\": \"weeks\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/services",
+              "host": ["{{BASE_URL}}"],
+              "path": ["services"]
+            }
+          }
+        },
+        {
+          "name": "Update Service",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Web Development (Updated)\",\n  \"description\": \"Updated description\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/services/{{SERVICE_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["services", "{{SERVICE_ID}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Service",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/services/{{SERVICE_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["services", "{{SERVICE_ID}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/projects?category=web&featured=false&page=1&limit=10",
+              "host": ["{{BASE_URL}}"],
+              "path": ["projects"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "web",
+                  "disabled": true
+                },
+                {
+                  "key": "featured",
+                  "value": "false",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Project by Slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/projects/project-slug",
+              "host": ["{{BASE_URL}}"],
+              "path": ["projects", "project-slug"]
+            }
+          }
+        },
+        {
+          "name": "Get Project Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/projects/categories",
+              "host": ["{{BASE_URL}}"],
+              "path": ["projects", "categories"]
+            }
+          }
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"E-Commerce Platform\",\n  \"slug\": \"ecommerce-platform\",\n  \"description\": \"Full-featured e-commerce platform built with React and Node.js\",\n  \"category\": \"E-Commerce\",\n  \"technologies\": [\"React\", \"Node.js\", \"MongoDB\", \"Stripe\"],\n  \"client\": {\n    \"name\": \"Tech Retail Inc\",\n    \"industry\": \"Retail\"\n  },\n  \"year\": 2024\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/projects",
+              "host": ["{{BASE_URL}}"],
+              "path": ["projects"]
+            }
+          }
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"E-Commerce Platform (Updated)\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/projects/{{PROJECT_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["projects", "{{PROJECT_ID}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/projects/{{PROJECT_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["projects", "{{PROJECT_ID}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Testimonials",
+      "item": [
+        {
+          "name": "Get All Testimonials",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/testimonials",
+              "host": ["{{BASE_URL}}"],
+              "path": ["testimonials"]
+            }
+          }
+        },
+        {
+          "name": "Create Testimonial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"role\": \"CEO\",\n  \"company\": \"Tech Corp\",\n  \"message\": \"Innovara delivered an exceptional website that exceeded our expectations. Great team!\",\n  \"rating\": 5\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/testimonials",
+              "host": ["{{BASE_URL}}"],
+              "path": ["testimonials"]
+            }
+          }
+        },
+        {
+          "name": "Update Testimonial",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Updated testimonial\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/testimonials/{{TESTIMONIAL_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["testimonials", "{{TESTIMONIAL_ID}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Testimonial",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/testimonials/{{TESTIMONIAL_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["testimonials", "{{TESTIMONIAL_ID}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blog",
+      "item": [
+        {
+          "name": "Get All Blog Posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/blog?category=technology&page=1&limit=10",
+              "host": ["{{BASE_URL}}"],
+              "path": ["blog"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "technology",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Blog Post by Slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/blog/blog-post-slug",
+              "host": ["{{BASE_URL}}"],
+              "path": ["blog", "blog-post-slug"]
+            }
+          }
+        },
+        {
+          "name": "Get Blog Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/blog/categories",
+              "host": ["{{BASE_URL}}"],
+              "path": ["blog", "categories"]
+            }
+          }
+        },
+        {
+          "name": "Get All Tags",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/blog/tags",
+              "host": ["{{BASE_URL}}"],
+              "path": ["blog", "tags"]
+            }
+          }
+        },
+        {
+          "name": "Create Blog Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"The Future of Web Development\",\n  \"slug\": \"future-web-development\",\n  \"content\": \"# Heading\\n\\nThis is the blog post content in markdown format.\",\n  \"excerpt\": \"Exploring upcoming trends in web development\",\n  \"category\": \"Technology\",\n  \"tags\": [\"web\", \"future\", \"trends\"],\n  \"author\": {\n    \"name\": \"John Developer\",\n    \"email\": \"john@innovara.com\"\n  },\n  \"published\": true\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/blog",
+              "host": ["{{BASE_URL}}"],
+              "path": ["blog"]
+            }
+          }
+        },
+        {
+          "name": "Update Blog Post",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Updated content\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/blog/{{BLOG_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["blog", "{{BLOG_ID}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Blog Post",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/blog/{{BLOG_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["blog", "{{BLOG_ID}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "item": [
+        {
+          "name": "Submit Contact Form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Smith\",\n  \"email\": \"jane@example.com\",\n  \"service\": \"Web Development\",\n  \"message\": \"I'm interested in building a new website for my business\",\n  \"phone\": \"+1234567890\",\n  \"company\": \"Smith Solutions\",\n  \"budget\": \"$5000-10000\",\n  \"timeline\": \"1-2 months\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/contact",
+              "host": ["{{BASE_URL}}"],
+              "path": ["contact"]
+            }
+          }
+        },
+        {
+          "name": "Get All Contacts (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/contact/admin/list?status=new&page=1&limit=20",
+              "host": ["{{BASE_URL}}"],
+              "path": ["contact", "admin", "list"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "new",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Contact Statistics (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/contact/admin/stats",
+              "host": ["{{BASE_URL}}"],
+              "path": ["contact", "admin", "stats"]
+            }
+          }
+        },
+        {
+          "name": "Get Single Contact (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/contact/admin/{{CONTACT_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["contact", "admin", "{{CONTACT_ID}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Contact Status (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"replied\",\n  \"notes\": \"Sent project proposal\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/contact/admin/{{CONTACT_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["contact", "admin", "{{CONTACT_ID}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Contact (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/contact/admin/{{CONTACT_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["contact", "admin", "{{CONTACT_ID}}"]
+            }
+          }
+        },
+        {
+          "name": "Archive Multiple Contacts (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [\"id1\", \"id2\", \"id3\"]\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/contact/admin/bulk/archive",
+              "host": ["{{BASE_URL}}"],
+              "path": ["contact", "admin", "bulk", "archive"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "ACCESS_TOKEN",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "REFRESH_TOKEN",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "SERVICE_ID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PROJECT_ID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "TESTIMONIAL_ID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "BLOG_ID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "CONTACT_ID",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
